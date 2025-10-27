@@ -1,8 +1,8 @@
 ---
 title: "L07 Strings & Regex"
 subtitle: "Data Science 1 with R (STAT 301-1)"
-author: "YOUR NAME"
-pagetitle: "L07 YOUR NAME"
+author: "Zalal Ahmad"
+pagetitle: "L07 Zalal Ahmad"
 date: today
 
 format:
@@ -28,7 +28,7 @@ citation-location: margin
 
 To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
 
-[https://your-github-repo-url](https://your-github-repo-url)
+[Zalal Ahmad's GitHub Link](https://github.com/stat301-1-2025-fall/l07-strings-regex-chinarlovar)
 
 :::
 
@@ -50,7 +50,8 @@ You should always begin by loading all necessary packages towards the beginning 
 #| label: load-pkgs
 
 # Loading package(s)
-
+library(tidyverse)
+library(babynames)
 ```
 
 ## Datasets 
@@ -78,7 +79,20 @@ Create strings that contain the following values:
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+string1 <- '`He said "Thats amazing!"`' 
+
+string1 
+
+string2 <- "\\a\\b\\c\\d\\" 
+
+string2 
+
+string3 <- "\\\\\\" 
+
+string3
+```
+
 
 :::
 
@@ -96,7 +110,14 @@ str_c(letters[1:2], letters[1:3])
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+str_c("hi ", NA)
+# (go back to) str_c(letters[1:2], letters[1:3])
+
+paste0("hi ", NA) 
+paste0(letters[1:2], letters[1:3])
+```
+
 
 :::
 
@@ -108,7 +129,11 @@ How can you recreate the equivalent of `paste()` with `str_c()`?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+paste() autmatically adds a space between the string arguments, and when a separater is applied, it is made to separate all of the arguments with that separater.
+```{r}
+paste()
+```
+
 
 :::
 
@@ -130,7 +155,24 @@ Use `str_length()` and `str_sub()` to extract the middle letter from each baby n
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+#| echo: FALSE
+
+babynames |> 
+  mutate(
+    name_len = str_length(name),
+    mid_letter = if_else(
+      name_len %% 2 == 0,
+      str_sub(name, start = name_len/2, end = name_len/2 + 1),
+      str_sub(name, start = ceiling(name_len/2), end = ceiling(name_len/2)
+              )
+      )
+    ) |> 
+  slice_head(n = 10) |>
+  knitr::kable()
+
+```
+
 
 :::
 
@@ -160,7 +202,7 @@ YOUR SOLUTION HERE
 
 ### Exercise 8
 
-Create a regular expression that will match telephone numbers as commonly written in your country. Demonstarte a case when it matches and one where it doesn't match (an improper phone number).
+Create a regular expression that will match telephone numbers as commonly written in your country. Demonstrate a case when it matches and one where it doesn't match (an improper phone number).
 
 ::: {.callout-tip icon="false"}
 ## Solution
