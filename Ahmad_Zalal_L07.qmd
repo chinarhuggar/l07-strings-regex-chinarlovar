@@ -26,8 +26,6 @@ citation-location: margin
 
 ## Github Repo Link
 
-To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
-
 [Zalal Ahmad's GitHub Link](https://github.com/stat301-1-2025-fall/l07-strings-regex-chinarlovar)
 
 :::
@@ -129,11 +127,21 @@ How can you recreate the equivalent of `paste()` with `str_c()`?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-paste() autmatically adds a space between the string arguments, and when a separater is applied, it is made to separate all of the arguments with that separater.
+paste() automatically adds a space between the string arguments, and when a separator is applied, it is made to separate all of the arguments with that separator. paste0() doesn't separate the arguments, even if you specify a specific seperator, and only applies that separator after the last string argument.
+
+paste():
 ```{r}
-paste()
+#| echo: FALSE
+
+paste("1st", "2nd", "3rd", sep = ", ")
 ```
 
+paste0():
+```{r}
+#| echo: FALSE
+
+paste0("1st", "2nd", "3rd", sep = ", ")
+```
 
 :::
 
@@ -144,7 +152,15 @@ Write a sentence that contains a Greek letter.
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+#| echo: FALSE
+
+greek <- c("This is the Greek letter Zeta: \u03b6. It is the last letter of the Greek alphabet.")
+
+greek
+  
+```
+
 
 :::
 
@@ -185,7 +201,24 @@ Using `babynames::babynames`, what baby name has the most vowels? What name has 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+according
+```{r} 
+babynames |>
+  mutate(
+    name_len = str_length(name),
+    vowel_count = str_count(name, "[aeiouAEIOU]"), 
+    prop = vowel_count/name_len
+  ) |> 
+  arrange(desc(vowel_count))
+
+babynames |>
+  mutate(
+    name_len = str_length(name),
+    vowel_count = str_count(name, "[aeiouAEIOU]"), 
+    prop = vowel_count/name_len
+  ) |> 
+  arrange(desc(prop))
+```
 
 :::
 

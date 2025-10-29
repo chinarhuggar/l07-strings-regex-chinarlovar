@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Zalal Ahmad">
-<meta name="dcterms.date" content="2025-10-27">
+<meta name="dcterms.date" content="2025-10-29">
 
 <title>L07 Zalal Ahmad</title>
 <style>
@@ -2229,7 +2229,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 27, 2025</p>
+      <p class="date">October 29, 2025</p>
     </div>
   </div>
   
@@ -2251,7 +2251,6 @@ Github Repo Link
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>To link to your github <strong>repo</strong>sitory, appropriately edit the example link below. Meaning replace <code>https://your-github-repo-url</code> with your github repo url. Suggest verifying the link works before submitting.</p>
 <p><a href="https://github.com/stat301-1-2025-fall/l07-strings-regex-chinarlovar">Zalal Ahmad’s GitHub Link</a></p>
 </div>
 </div>
@@ -2384,11 +2383,17 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>paste() autmatically adds a space between the string arguments, and when a separater is applied, it is made to separate all of the arguments with that separater.</p>
+<p>paste() automatically adds a space between the string arguments, and when a separator is applied, it is made to separate all of the arguments with that separator. paste0() doesn’t separate the arguments, even if you specify a specific seperator, and only applies that separator after the last string argument.</p>
+<p>paste():</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>character(0)</code></pre>
+<pre><code>[1] &quot;1st, 2nd, 3rd&quot;</code></pre>
+</div>
+</div>
+<p>paste0():</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;1st2nd3rd, &quot;</code></pre>
 </div>
 </div>
 </div>
@@ -2407,7 +2412,11 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>YOUR SOLUTION HERE</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;This is the Greek letter Zeta: ζ. It is the last letter of the Greek alphabet.&quot;</code></pre>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -2550,7 +2559,55 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>YOUR SOLUTION HERE</p>
+<p>according</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>babynames <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_len =</span> <span class="fu">str_length</span>(name),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">vowel_count =</span> <span class="fu">str_count</span>(name, <span class="st">&quot;[aeiouAEIOU]&quot;</span>), </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop =</span> vowel_count<span class="sc">/</span>name_len</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(vowel_count))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1,924,665 × 7
+    year sex   name                n  prop name_len vowel_count
+   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;           &lt;int&gt; &lt;dbl&gt;    &lt;int&gt;       &lt;int&gt;
+ 1  1976 F     Mariaguadalupe      7 0.571       14           8
+ 2  1979 F     Mariaguadalupe      5 0.571       14           8
+ 3  1981 F     Mariadelrosario     5 0.533       15           8
+ 4  1981 F     Mariaguadalupe      5 0.571       14           8
+ 5  1982 F     Mariaguadalupe     10 0.571       14           8
+ 6  1984 F     Mariaguadalupe      7 0.571       14           8
+ 7  1985 F     Mariaguadalupe     11 0.571       14           8
+ 8  1986 F     Mariaguadalupe     13 0.571       14           8
+ 9  1986 F     Mariadelrosario     6 0.533       15           8
+10  1987 F     Mariaguadalupe     24 0.571       14           8
+# ℹ 1,924,655 more rows</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>babynames <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_len =</span> <span class="fu">str_length</span>(name),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">vowel_count =</span> <span class="fu">str_count</span>(name, <span class="st">&quot;[aeiouAEIOU]&quot;</span>), </span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop =</span> vowel_count<span class="sc">/</span>name_len</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(prop))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1,924,665 × 7
+    year sex   name      n  prop name_len vowel_count
+   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;int&gt; &lt;dbl&gt;    &lt;int&gt;       &lt;int&gt;
+ 1  1916 F     Eua       5     1        3           3
+ 2  1919 F     Eua       8     1        3           3
+ 3  1921 F     Eua       5     1        3           3
+ 4  1928 F     Eua       5     1        3           3
+ 5  1953 F     Ea        6     1        2           2
+ 6  1974 F     Ai        5     1        2           2
+ 7  1979 F     Ai        7     1        2           2
+ 8  1980 F     Ai       11     1        2           2
+ 9  1980 F     Ia        5     1        2           2
+10  1981 F     Ai       10     1        2           2
+# ℹ 1,924,655 more rows</code></pre>
+</div>
+</div>
 </div>
 </div>
 </section>
