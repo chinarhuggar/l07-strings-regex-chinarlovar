@@ -201,15 +201,9 @@ Using `babynames::babynames`, what baby name has the most vowels? What name has 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-according
+Mariaguadalupe has the most vowels, which is 8.
 ```{r} 
-babynames |>
-  mutate(
-    name_len = str_length(name),
-    vowel_count = str_count(name, "[aeiouAEIOU]"), 
-    prop = vowel_count/name_len
-  ) |> 
-  arrange(desc(vowel_count))
+#| echo: FALSE
 
 babynames |>
   mutate(
@@ -217,7 +211,27 @@ babynames |>
     vowel_count = str_count(name, "[aeiouAEIOU]"), 
     prop = vowel_count/name_len
   ) |> 
-  arrange(desc(prop))
+  arrange(desc(vowel_count)) |> 
+  slice_head(n = 10) |>
+  knitr::kable() 
+
+```
+
+One of the names with the highest proportion of vowels
+```{r} 
+#| echo: FALSE 
+
+babynames |> 
+  mutate(
+    name_len = str_length(name),
+    vowel_count = str_count(name, "[aeiouAEIOU]"), 
+    prop = vowel_count/name_len, 
+    .by = name
+  ) |> 
+  distinct(name, .keep_all = TRUE) |>
+  arrange(desc(prop)) |> 
+  slice_head(n = 10) |>
+  knitr::kable() 
 ```
 
 :::

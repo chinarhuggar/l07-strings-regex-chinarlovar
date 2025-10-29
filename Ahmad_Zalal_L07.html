@@ -2559,53 +2559,224 @@ Solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>according</p>
+<p>Mariaguadalupe has the most vowels, which is 8.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>babynames <span class="sc">|&gt;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_len =</span> <span class="fu">str_length</span>(name),</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">vowel_count =</span> <span class="fu">str_count</span>(name, <span class="st">&quot;[aeiouAEIOU]&quot;</span>), </span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop =</span> vowel_count<span class="sc">/</span>name_len</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(vowel_count))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1,924,665 × 7
-    year sex   name                n  prop name_len vowel_count
-   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;           &lt;int&gt; &lt;dbl&gt;    &lt;int&gt;       &lt;int&gt;
- 1  1976 F     Mariaguadalupe      7 0.571       14           8
- 2  1979 F     Mariaguadalupe      5 0.571       14           8
- 3  1981 F     Mariadelrosario     5 0.533       15           8
- 4  1981 F     Mariaguadalupe      5 0.571       14           8
- 5  1982 F     Mariaguadalupe     10 0.571       14           8
- 6  1984 F     Mariaguadalupe      7 0.571       14           8
- 7  1985 F     Mariaguadalupe     11 0.571       14           8
- 8  1986 F     Mariaguadalupe     13 0.571       14           8
- 9  1986 F     Mariadelrosario     6 0.533       15           8
-10  1987 F     Mariaguadalupe     24 0.571       14           8
-# ℹ 1,924,655 more rows</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">sex</th>
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">prop</th>
+<th style="text-align: right;">name_len</th>
+<th style="text-align: right;">vowel_count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1976</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1979</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1981</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariadelrosario</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.5333333</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1981</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1982</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1984</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1985</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1986</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1986</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariadelrosario</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.5333333</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1987</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Mariaguadalupe</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.5714286</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>babynames <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">name_len =</span> <span class="fu">str_length</span>(name),</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">vowel_count =</span> <span class="fu">str_count</span>(name, <span class="st">&quot;[aeiouAEIOU]&quot;</span>), </span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop =</span> vowel_count<span class="sc">/</span>name_len</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(prop))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1,924,665 × 7
-    year sex   name      n  prop name_len vowel_count
-   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;int&gt; &lt;dbl&gt;    &lt;int&gt;       &lt;int&gt;
- 1  1916 F     Eua       5     1        3           3
- 2  1919 F     Eua       8     1        3           3
- 3  1921 F     Eua       5     1        3           3
- 4  1928 F     Eua       5     1        3           3
- 5  1953 F     Ea        6     1        2           2
- 6  1974 F     Ai        5     1        2           2
- 7  1979 F     Ai        7     1        2           2
- 8  1980 F     Ai       11     1        2           2
- 9  1980 F     Ia        5     1        2           2
-10  1981 F     Ai       10     1        2           2
-# ℹ 1,924,655 more rows</code></pre>
+</div>
+<p>One of the names with the highest proportion of vowels</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">sex</th>
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">prop</th>
+<th style="text-align: right;">name_len</th>
+<th style="text-align: right;">vowel_count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1916</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Eua</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1953</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Ea</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1974</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Ai</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1980</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Ia</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1993</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">Ii</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1994</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Aoi</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2000</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Io</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2009</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Aia</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.0000000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Alaiia</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.8333333</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2017</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">Amaiia</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.8333333</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>

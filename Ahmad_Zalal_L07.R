@@ -4,6 +4,7 @@
 # load packages ----
 library(tidyverse)
 library(babynames)
+library(stringr)
 
 # Exercises ----
 
@@ -55,6 +56,16 @@ babynames |>
                         start = ceiling(name_len/2),
                         end = floor(name_len/2) + 1)
                         )
+#Ex 6: 
+
+my_string <- "R Programming is Fun!"
+vowel_count <- str_count(my_string, "[aeiouAEIOU]")
+print(paste("Number of vowels:", vowel_count))
+
+babynames |>
+  mutate(
+    vowel_count = str_count(name, "[aeiouAEIOU]")
+  )
 
 #Ex 8: 
 
@@ -74,6 +85,21 @@ str_view(phone3, pattern = expr)
 #match the entire string, first working ex entire string should be blue i.e. all phone1,2,3, breaks where partial matches, and bad num doesn't even show 
 
 
+# "'\ 
 
+str_view('"\'\\', pattern = c('"\'\\\\'))
+
+#regex symbols need \\ to escape in pattern 
+# non regex symbols only need \
+str_view('"$^$"', )
+
+
+# Ex 11: 
+
+data(words)
+words <- words |> 
+  as_tibble() |> 
+  rename(word = value)
+## f. Contain a vowel-consonant pair. 
 
 
