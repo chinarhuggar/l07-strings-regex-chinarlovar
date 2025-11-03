@@ -50,11 +50,17 @@ You should always begin by loading all necessary packages towards the beginning 
 # Loading package(s)
 library(tidyverse)
 library(babynames)
+library(stringr)
 ```
 
 ## Datasets 
 
-All datasets are found within downloaded R packages. New packages include `stringr`,`htmlwidgets`, and `stringi`.  
+All datasets are found within downloaded R packages. New packages include `stringr`,`htmlwidgets`, and `stringi`. 
+
+```{r}
+tinder_profile <- read_csv("data/tinder_profile.csv")
+```
+
 
 ## Exercises
 
@@ -78,17 +84,12 @@ Create strings that contain the following values:
 ## Solution
 
 ```{r}
-string1 <- '`He said "Thats amazing!"`' 
+string1 <- "He said \"That's amazing!\""
 
-string1 
+string2 <- "\\a\\b\\c\\d"
 
-string2 <- "\\a\\b\\c\\d\\" 
+string3 <- "\\\\\\\\\\\\"
 
-string2 
-
-string3 <- "\\\\\\" 
-
-string3
 ```
 
 
@@ -108,14 +109,19 @@ str_c(letters[1:2], letters[1:3])
 ::: {.callout-tip icon="false"}
 ## Solution
 
-```{r}
-str_c("hi ", NA)
-# (go back to) str_c(letters[1:2], letters[1:3])
+It seems str_c will fail if it has any NA values or if the lengths of arguments aren't compatible
 
+```{r}
+str_c("hi ", NA) 
+
+# for str_c(letters[1:2], letters[1:3]), i get an error because str_c() requires compatible lengths.
+```
+
+As for paste0, it will work even with an NA argument or incompatible argument lengths.
+```{r}
 paste0("hi ", NA) 
 paste0(letters[1:2], letters[1:3])
 ```
-
 
 :::
 
@@ -127,7 +133,7 @@ How can you recreate the equivalent of `paste()` with `str_c()`?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-paste() automatically adds a space between the string arguments, and when a separator is applied, it is made to separate all of the arguments with that separator. paste0() doesn't separate the arguments, even if you specify a specific seperator, and only applies that separator after the last string argument.
+paste() automatically adds a space between the string arguments, and when a separator is applied, it is made to separate all of the arguments with that separator. paste0() doesn't separate the arguments, even if you specify a specific seperator, and only applies that separator after the last string argument. It ignores any separator and paste() adds a space by default or the specific separator. You can recreate the equivalent of paste() using str_c() by setting the separator to a space, because paste() inserts a space between elements by default.
 
 paste():
 ```{r}
@@ -143,6 +149,11 @@ paste0():
 paste0("1st", "2nd", "3rd", sep = ", ")
 ```
 
+recreating paste() with str_c()
+```{r}
+str_c("I", "love", "books", sep = " ")
+```
+
 :::
 
 ### Exercise 4
@@ -155,9 +166,10 @@ Write a sentence that contains a Greek letter.
 ```{r}
 #| echo: FALSE
 
-greek <- c("This is the Greek letter Zeta: \u03b6. It is the last letter of the Greek alphabet.")
+greek <- c("This is the Greek letter Zeta: \u03b6. It is the sixth letter of the Greek alphabet.")
 
-greek
+greek |> 
+  knitr::kable()
   
 ```
 
@@ -171,6 +183,7 @@ Use `str_length()` and `str_sub()` to extract the middle letter from each baby n
 ::: {.callout-tip icon="false"}
 ## Solution
 
+I used an if_else method where the condition is concerned with if the name length has an even number of characters, and when it does, the start of the two letter substring is the middle of the string, i.e. started at the halfpoint of the name length, and ends at the letter after, obtaining the two letter substring of the middle two letters 
 ```{r}
 #| echo: FALSE
 
@@ -217,7 +230,7 @@ babynames |>
 
 ```
 
-One of the names with the highest proportion of vowels
+The names with the highest proportion of vowels are Eua, Ea, Ai, Ia, Ii, Aoi, Io, and Aia.
 ```{r} 
 #| echo: FALSE 
 
@@ -243,7 +256,20 @@ Implement a simple version of `str_to_lower()` using `str_replace_all()`.
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+
+new_str_to_lower <- function(x) {
+  upper_case <- LETTERS
+  lower_case <- letters
+  changed <- setNames(lower_case, upper_case)
+  
+  str_replace_all(x, changed) 
+}
+
+new_str_to_lower("I LOVE CODING SOMETIMES") 
+new_str_to_lower("I LOVE LISTENING TO LORDE, BON IVER, AND BJORK!") 
+```
+
 
 :::
 
@@ -254,7 +280,29 @@ Create a regular expression that will match telephone numbers as commonly writte
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+There are four numbers: the first 3 work and are matched through the regex, whereas the last one (badnum) doesn't follow the standard phone number formatting and doesn't get matched.
+
+```{r} 
+#| echo: FALSE 
+#| 
+phone1 <- "(987)654-3210" 
+phone2 <- "987-654-3210" 
+phone3 <- "9876543210" 
+
+bad_num <- "7654321"
+
+expr <- "^(\\([0-9]{3}\\)[0-9]{3}-[0-9]{4}|[0-9]{3}-[0-9]{3}-[0-9]{4}|[0-9]{10})$"
+
+phone1
+str_view(phone1, pattern = expr)
+phone2
+str_view(phone2, pattern = expr)
+phone3
+str_view(phone3, pattern = expr)
+bad_num
+str_view(bad_num, pattern = expr)
+```
+
 
 :::
 
@@ -265,7 +313,18 @@ How would you match the literal string `"'\`? How about `"$^$"`?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+To match the literal strings, I needed to account for the fact that some of these characters have special meanings in regular expressions. In the first case, '\? contains a backslash, which is an escape character in regex. To represent a single literal backslash, it must be written as \\ inside the pattern. Since I am writing the pattern inside an R string, each backslash in the regex itself also needs to be escaped again, resulting in four backslashes in total. Therefore, the correct R pattern to match the literal string '\? is "\"'\\". 
+
+For the second case, $^$, both $ and ^ are regex characters used to indicate the start and end of a line. To match them literally, I must write it as "\"$^$\"".
+
+```{r}
+
+txt1 <- "\"'\\"
+txt2 <- "\"$^$\""
+
+str_view(txt1)
+str_view(txt2)
+```
 
 :::
 
@@ -280,7 +339,11 @@ c. `"\\\"`.
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+For a, R recognizes the beginning double quote as the start of the string and then sees the backslash as an attempt to escape the next character, so it expects a character but there isn't one, just a ", so that's why it doesn't match a backslash.
+
+For b, R recognizes  the first two backslashes as a single literal backslash in the string and then escapes to the next character, but there isn't one, which is why it doesn't match to a backslash.
+
+For c, R recognizes the first two backslashes as a single literal backslash, and the third backslash as escaping the double quote, producing a string that contains a backslash followed by a quote, so the regex receives \" so it will match a " and not a backslash.
 
 :::
 
@@ -300,7 +363,79 @@ h.  Only consist of repeated vowel-consonant pairs.
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+A)
+```{r}
+str_subset(words, "^y")
+```
+
+B) 
+```{r}
+#| results: hide 
+
+str_subset(words, "^[^y]")
+```
+
+C)
+```{r}
+
+str_subset(words, "x$")
+```
+
+D)
+```{r}
+#| results: hide
+
+str_subset(words, "^[A-Za-z]{3}$")
+```
+
+E) 
+```{r}
+#| results: hide
+
+str_subset(words, "^[A-Za-z]{7,}$")
+
+```
+
+F) 
+```{r} 
+#| results: hide
+
+data(words)
+words <- words |> 
+  as_tibble() |> 
+  rename(word = value)
+
+str_subset(words$word, "[aeiou][^aeiou]") |> 
+  knitr::kable()
+
+```
+
+G) 
+```{r}
+#| results: hide
+
+data(words)
+words <- words |> 
+  as_tibble() |> 
+  rename(word = value)
+
+str_subset(words, "([aeiou][^aeiou]){2,}") |> 
+  knitr::kable()
+```
+
+
+H)
+```{r} 
+
+data(words)
+word <- words |> 
+  as_tibble() |> 
+  rename(word = value) 
+
+str_subset(words, "^([aeiou][^aeiou])+$") |>
+  knitr::kable()
+```
+
 
 :::
 
@@ -321,7 +456,35 @@ g.  `"(..)\\1"`
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+(the text box shows each relevant string weirdly, but you can see them in the html normally)
+
+a) ^.*$
+
+This matches any line or string from start to end. It also matches empty lines because .* can match zero characters.
+
+b) "\\{.+\\}"
+
+This matches a string that starts with { and ends with }, with at least one character inside. The backslashes escape the curly braces so they are treated literally.
+
+c) \d{4}-\d{2}-\d{2}
+
+This matches a date in the format YYYY-MM-DD. \d{4} is four digits for the year, and each \d{2} is two digits for month and day.
+
+d) "\\\\{4}"
+
+This matches exactly four literal backslashes in a row. In the string, each \\ becomes a single \ in the regex.
+
+e) \..\..\..
+
+This matches four characters separated by three literal dots. Each \. is a dot, and the dots separate single characters.
+
+f) (.)\1\1
+
+This matches three consecutive identical characters. The (.) captures any character, and \1\1 repeats it twice.
+
+g) "(..)\\1"
+
+This matches a four-character string where the first two characters are repeated. ( .. ) captures the first two characters, and \1 matches the same two again.
 
 :::
 
@@ -337,7 +500,52 @@ c. Are there any `words` that contain at least one of each different vowel?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+A *single*)
+```{r} 
+#| echo: FALSE
+
+str_subset(words, "^x|x$")
+```
+
+A *multiple*)
+
+```{r} 
+words[str_detect(words, "^x") | str_detect(words, "x$")]
+```
+
+B *single*)
+```{r}
+#| results: hide
+
+str_subset(words, "^[aeiou].*[^aeiou]$")
+
+```
+
+B *multiple*)
+```{r}
+#| results: hide
+
+words[str_detect(words, "^[aeiou]") & str_detect(words, "[^aeiou]$")]
+
+```
+
+Since both codes returned a "character(0)" we know that no words in the words dataframe contain at least one of each different vowel.
+
+C *single*)
+```{r}
+
+str_subset(words, "(?=.*a)(?=.*e)(?=.*i)(?=.*o)(?=.*u)")
+
+```
+
+C *multiple*)
+
+```{r}
+words[str_detect(words, "a") & str_detect(words, "e") & 
+      str_detect(words, "i") & str_detect(words, "o") & 
+      str_detect(words, "u")]
+```
+
 
 :::
 
@@ -349,7 +557,20 @@ Construct patterns to find evidence for and against the rule "i before e except 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+
+words <- c("believe", "ceiling", "receive", "science", "weird", "their", "ancient")
+
+# "ie" not after "c" so it follows the rule
+str_view(words, "(?<!c)ie")
+
+# "ei" after "c" so it follows the rule
+str_view(words, "cei")
+
+# "ie" after "c" or "ei" not after "c" which breaks the rule
+str_view(words, "cie|(?<!c)ei")
+```
+
 
 :::
 
@@ -372,7 +593,14 @@ The raw data file was a MESS! Luckily, a lot of it was pre-cleaned before it got
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+tinder_profile |>
+  summarise(
+    users_w_school = sum(!is.na(schools) & schools != ""),
+    users_w_job = sum(!is.na(jobs) & jobs != "")
+  )
+```
+
 
 :::
 
@@ -385,3 +613,15 @@ Graduate students are required to complete this challenge. **It is optional for 
 :::
 
 Create a new column in the dataset where you extract the name of either the school or job title from `schools` or `jobs`, respectively. 
+
+```{r}
+tinder_grad <- tinder_profile |>
+  mutate(
+    school_name = str_extract(schools, '(?<="name":")[^"]+'),
+    job_title = str_extract(jobs, '(?<="title":")[^"]+')
+  ) 
+
+tinder_grad |> 
+  select(ID, school_name, job_title)
+```
+
